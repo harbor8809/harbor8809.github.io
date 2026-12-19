@@ -1,0 +1,1009 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>用于设计开发管理的系统_设计研发项目协同一体化平台_团队任务流程与交付管理</title>
+<meta name="description" content="面向设计开发团队的一体化管理系统，覆盖需求立项、设计评审、任务拆解、版本迭代与交付验收，帮助研发与设计高效协同。">
+<meta name="keywords" content="用于设计开发管理的系统,设计开发管理系统,研发项目协同平台,设计评审流程,任务流程管理,版本迭代管理">
+<meta name="author" content="澜图研发管理">
+<meta name="theme-color" content="#1f4e8c">
+<meta property="og:title" content="用于设计开发管理的系统_设计研发项目协同一体化平台">
+<meta property="og:description" content="覆盖需求立项、设计评审、任务拆解、版本迭代与交付验收的设计开发管理系统。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#1f4e8c;
+  --brand-2:#2f6fb5;
+  --brand-soft:#e8f0fa;
+  --accent:#e0793a;
+  --accent-soft:#fdf1e7;
+  --ink:#1b2432;
+  --ink-2:#3d4a5e;
+  --muted:#6a7789;
+  --line:#d8e1ec;
+  --bg:#f6f9fd;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 24px rgba(27,54,96,.08);
+  --shadow-lg:0 14px 40px rgba(27,54,96,.14);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,1.05vw,17px);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover{color:var(--brand-2)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid rgba(47,111,181,.45);outline-offset:2px}
+h1,h2,h3,h4{line-height:1.35;margin:0 0 .6em;color:var(--ink);letter-spacing:.2px}
+p{margin:0 0 1em;color:var(--ink-2)}
+.container{width:min(1180px,92vw);margin:0 auto}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:saturate(1.4) blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:1rem;padding:.7rem 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:clamp(1rem,1.6vw,1.25rem);color:var(--brand)}
+.brand .mark{
+  width:2.1rem;height:2.1rem;flex:none;border-radius:9px;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));
+  color:#fff;display:grid;place-items:center;font-size:.86rem;letter-spacing:-.5px;
+  box-shadow:0 4px 12px rgba(31,78,140,.3);
+}
+.brand span{white-space:nowrap}
+.nav-toggle{
+  margin-left:auto;display:none;background:#fff;border:1px solid var(--line);
+  border-radius:10px;padding:.42rem .7rem;font-size:.9rem;color:var(--ink-2);cursor:pointer;
+}
+.main-nav{margin-left:auto}
+.main-nav ul{display:flex;gap:.25rem;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.main-nav a{
+  display:block;padding:.45rem .78rem;border-radius:9px;color:var(--ink-2);
+  font-size:.94rem;font-weight:600;transition:background .18s,color .18s;
+}
+.main-nav a:hover,.main-nav a[aria-current="true"]{background:var(--brand-soft);color:var(--brand)}
+.header-cta{
+  display:inline-flex;align-items:center;gap:.4rem;background:var(--brand);color:#fff;
+  padding:.5rem 1rem;border-radius:10px;font-weight:700;font-size:.92rem;border:0;cursor:pointer;
+  transition:transform .18s,box-shadow .18s,background .18s;
+}
+.header-cta:hover{background:#184070;transform:translateY(-1px);box-shadow:0 8px 18px rgba(31,78,140,.28);color:#fff}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(900px 480px at 88% -10%,rgba(47,111,181,.18),transparent 62%),
+    radial-gradient(700px 420px at 4% 110%,rgba(224,121,58,.14),transparent 60%),
+    linear-gradient(180deg,#f2f7fe,#f6f9fd);
+  padding:clamp(2.2rem,5vw,4rem) 0 clamp(2rem,4vw,3.2rem);
+}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(1.4rem,3.5vw,3rem);align-items:center}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.5rem;font-size:.82rem;font-weight:700;letter-spacing:1px;
+  color:var(--brand);background:var(--brand-soft);border-radius:999px;padding:.3rem .85rem;margin-bottom:1rem;
+}
+.eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--accent);display:block}
+h1{font-size:clamp(1.7rem,3.7vw,2.75rem);font-weight:800}
+.hero p.lead{font-size:clamp(1rem,1.35vw,1.12rem);color:var(--ink-2);max-width:38em}
+.hero-actions{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.3rem}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.45rem;
+  padding:.7rem 1.35rem;border-radius:11px;font-weight:700;font-size:.95rem;cursor:pointer;
+  border:1px solid transparent;transition:transform .18s,box-shadow .18s,background .18s,color .18s;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(31,78,140,.24)}
+.btn-primary:hover{background:#184070;color:#fff;transform:translateY(-2px)}
+.btn-ghost{background:#fff;color:var(--brand);border-color:var(--line)}
+.btn-ghost:hover{background:var(--brand-soft);transform:translateY(-2px)}
+.hero-figure{
+  border-radius:20px;overflow:hidden;box-shadow:var(--shadow-lg);border:1px solid #fff;
+  background:#fff;position:relative;
+}
+.hero-figure img{aspect-ratio:16/11;object-fit:cover;width:100%}
+.hero-badge{
+  position:absolute;left:1rem;bottom:1rem;background:rgba(255,255,255,.95);
+  border-radius:12px;padding:.6rem .85rem;box-shadow:var(--shadow);font-size:.82rem;color:var(--ink-2);
+  display:flex;gap:.6rem;align-items:center;max-width:88%;
+}
+.hero-badge strong{color:var(--brand);display:block;font-size:.95rem}
+.metrics{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2.2rem;
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem 1.2rem;box-shadow:var(--shadow);
+}
+.metric b{display:block;font-size:clamp(1.2rem,2.2vw,1.7rem);color:var(--brand);line-height:1.2}
+.metric span{font-size:.85rem;color:var(--muted)}
+
+/* sections */
+section{padding:clamp(2.4rem,5vw,4rem) 0}
+.section-head{max-width:52em;margin-bottom:1.8rem}
+.section-head .kicker{color:var(--accent);font-weight:800;font-size:.85rem;letter-spacing:1.5px;text-transform:uppercase}
+h2{font-size:clamp(1.35rem,2.5vw,2rem);font-weight:800}
+.band{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+/* overview cards */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem}
+.card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.35rem;
+  transition:transform .2s,box-shadow .2s,border-color .2s;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:#c3d3e8}
+.card h3{font-size:1.08rem;color:var(--brand)}
+.card p{font-size:.94rem;margin-bottom:0}
+.icon-chip{
+  width:2.6rem;height:2.6rem;border-radius:12px;display:grid;place-items:center;margin-bottom:.8rem;
+  background:var(--brand-soft);color:var(--brand);font-weight:800;font-size:.95rem;
+}
+.icon-chip.alt{background:var(--accent-soft);color:#b8601f}
+
+/* capability list with image */
+.media-row{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.4rem,3vw,2.4rem);align-items:center}
+.media-row img{border-radius:16px;box-shadow:var(--shadow);aspect-ratio:4/3;object-fit:cover}
+.checklist{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:.7rem}
+.checklist li{display:flex;gap:.65rem;font-size:.95rem;color:var(--ink-2)}
+.checklist li::before{
+  content:"✓";flex:none;width:1.35rem;height:1.35rem;border-radius:50%;
+  background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-size:.75rem;font-weight:800;margin-top:.28rem;
+}
+
+/* process steps */
+.steps{counter-reset:step;display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem}
+.step{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem 1.15rem;position:relative;
+  transition:transform .2s,box-shadow .2s;
+}
+.step:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.step::before{
+  counter-increment:step;content:counter(step,decimal-leading-zero);
+  font-size:1.7rem;font-weight:800;color:#d5e2f2;display:block;line-height:1;margin-bottom:.55rem;
+}
+.step h3{font-size:1rem;margin-bottom:.4rem}
+.step p{font-size:.9rem;margin:0}
+
+/* scenario tabs */
+.tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.2rem}
+.tab-btn{
+  background:#fff;border:1px solid var(--line);border-radius:999px;padding:.5rem 1.1rem;
+  font-size:.9rem;font-weight:700;color:var(--ink-2);cursor:pointer;transition:all .18s;
+}
+.tab-btn:hover{background:var(--brand-soft);color:var(--brand)}
+.tab-btn[aria-selected="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.tab-panel{display:none;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem;box-shadow:var(--shadow)}
+.tab-panel.is-active{display:block;animation:fade .28s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.tab-panel h3{font-size:1.05rem}
+.tab-panel p{font-size:.95rem}
+.pill-list{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.9rem;padding:0;list-style:none}
+.pill-list li{font-size:.82rem;background:var(--brand-soft);color:var(--brand);padding:.25rem .7rem;border-radius:999px;font-weight:600}
+
+/* filter + cards */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.3rem}
+.search-input{
+  flex:1 1 240px;max-width:360px;padding:.6rem .9rem;border:1px solid var(--line);border-radius:10px;
+  font-size:.94rem;background:#fff;color:var(--ink);
+}
+.chip{
+  background:#fff;border:1px solid var(--line);border-radius:999px;padding:.42rem .95rem;
+  font-size:.86rem;font-weight:700;color:var(--ink-2);cursor:pointer;transition:all .18s;
+}
+.chip:hover{background:var(--brand-soft);color:var(--brand)}
+.chip.is-active{background:var(--brand);border-color:var(--brand);color:#fff}
+.case-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+.case{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s;
+}
+.case:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg)}
+.case img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.case-body{padding:1.1rem 1.15rem 1.2rem;display:flex;flex-direction:column;flex:1}
+.case-tag{font-size:.76rem;font-weight:800;color:var(--accent);letter-spacing:.6px}
+.case h3{font-size:1.02rem;margin:.35rem 0 .45rem}
+.case p{font-size:.9rem;color:var(--muted);flex:1}
+.case-foot{display:flex;align-items:center;gap:.6rem;margin-top:.9rem;flex-wrap:wrap}
+.like-btn{
+  display:inline-flex;align-items:center;gap:.35rem;background:var(--brand-soft);border:1px solid transparent;
+  color:var(--brand);border-radius:999px;padding:.32rem .8rem;font-size:.84rem;font-weight:700;cursor:pointer;transition:all .18s;
+}
+.like-btn:hover{background:#dbe9fa}
+.like-btn.is-liked{background:var(--accent-soft);color:#b8601f;border-color:#f0cfb3}
+.fav-btn{
+  background:#fff;border:1px solid var(--line);border-radius:999px;padding:.32rem .8rem;font-size:.84rem;
+  font-weight:700;color:var(--muted);cursor:pointer;transition:all .18s;
+}
+.fav-btn:hover{color:var(--brand);border-color:#bcd0e8}
+.fav-btn.is-fav{color:var(--brand);background:var(--brand-soft);border-color:#bcd0e8}
+.empty-tip{
+  grid-column:1/-1;text-align:center;padding:2rem;color:var(--muted);background:#fff;
+  border:1px dashed var(--line);border-radius:var(--radius);font-size:.94rem;
+}
+
+/* quote / review */
+.review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+.review{background:#fff;border:1px solid var(--line);border-left:4px solid var(--brand-2);border-radius:var(--radius);padding:1.3rem}
+.review p{font-size:.94rem;color:var(--ink-2);margin-bottom:.8rem}
+.review .who{display:flex;align-items:center;gap:.65rem}
+.avatar{width:2.3rem;height:2.3rem;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;display:grid;place-items:center;font-size:.82rem;font-weight:800;flex:none}
+.who b{display:block;font-size:.92rem}
+.who span{font-size:.8rem;color:var(--muted)}
+
+/* faq */
+.faq-list{display:grid;gap:.7rem;max-width:56em}
+.qa{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.qa button{
+  width:100%;text-align:left;background:none;border:0;padding:1rem 1.1rem;font-size:.98rem;font-weight:700;
+  color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.qa button:hover{background:var(--brand-soft)}
+.qa button .plus{color:var(--brand);font-size:1.15rem;transition:transform .2s;flex:none}
+.qa button[aria-expanded="true"] .plus{transform:rotate(45deg)}
+.qa .answer{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.1rem}
+.qa .answer p{padding-bottom:1rem;font-size:.93rem;margin:0}
+
+/* cta band */
+.cta{
+  background:linear-gradient(135deg,#1b4380,#2f6fb5);color:#fff;border-radius:20px;
+  padding:clamp(1.8rem,4vw,3rem);display:grid;grid-template-columns:1.4fr 1fr;gap:1.6rem;align-items:center;
+  box-shadow:var(--shadow-lg);margin:clamp(2rem,4vw,3rem) 0;
+}
+.cta h2{color:#fff}
+.cta p{color:rgba(255,255,255,.86);margin-bottom:0}
+.cta-actions{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:flex-end}
+.btn-light{background:#fff;color:var(--brand)}
+.btn-light:hover{background:#eaf2fc;color:#184070}
+.btn-outline{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.55)}
+.btn-outline:hover{background:rgba(255,255,255,.12);color:#fff}
+
+/* footer */
+footer{background:#12203a;color:#c6d3e6;padding:clamp(2.2rem,4vw,3rem) 0 1.5rem}
+footer h4{color:#fff;font-size:1rem;margin-bottom:.9rem}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:1.6rem}
+footer a{color:#a9bcd6;font-size:.9rem}
+footer a:hover{color:#fff}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.45rem}
+.footer-brand{display:flex;align-items:center;gap:.55rem;font-weight:800;color:#fff;font-size:1.05rem;margin-bottom:.7rem}
+.footer-brand .mark{width:1.9rem;height:1.9rem;border-radius:8px;background:linear-gradient(135deg,#2f6fb5,#5d9be0);display:grid;place-items:center;color:#fff;font-size:.8rem}
+footer p{color:#9db0cb;font-size:.9rem}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:2rem;padding-top:1.1rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.84rem;color:#8ea2bf}
+
+/* toast + modal + top */
+.toast{
+  position:fixed;left:50%;bottom:2.2rem;transform:translate(-50%,20px);z-index:120;
+  background:#12203a;color:#fff;padding:.7rem 1.15rem;border-radius:10px;font-size:.9rem;
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;box-shadow:var(--shadow-lg);
+}
+.toast.is-show{opacity:1;transform:translate(-50%,0)}
+.modal-mask{
+  position:fixed;inset:0;background:rgba(16,30,52,.5);z-index:110;display:none;
+  align-items:center;justify-content:center;padding:1rem;
+}
+.modal-mask.is-open{display:flex}
+.modal{
+  background:#fff;border-radius:16px;width:min(520px,94vw);padding:1.5rem;box-shadow:var(--shadow-lg);
+  animation:pop .22s ease;
+}
+@keyframes pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+.modal h3{font-size:1.1rem}
+.modal .field{margin-bottom:.9rem}
+.modal label{display:block;font-size:.86rem;font-weight:700;color:var(--ink-2);margin-bottom:.3rem}
+.modal input,.modal textarea,.modal select{
+  width:100%;padding:.6rem .8rem;border:1px solid var(--line);border-radius:10px;font-size:.93rem;font-family:inherit;background:#fff;color:var(--ink);
+}
+.modal-actions{display:flex;justify-content:flex-end;gap:.6rem;margin-top:1.1rem}
+.to-top{
+  position:fixed;right:1.2rem;bottom:1.4rem;z-index:80;width:2.9rem;height:2.9rem;border-radius:50%;
+  background:var(--brand);color:#fff;border:0;cursor:pointer;font-size:1.05rem;box-shadow:var(--shadow-lg);
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;
+}
+.to-top.is-show{opacity:1;pointer-events:auto}
+.to-top:hover{transform:translateY(-3px)}
+.share-box{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.8rem}
+.share-box button{
+  background:var(--brand-soft);border:1px solid transparent;border-radius:10px;padding:.45rem .85rem;
+  font-size:.86rem;font-weight:700;color:var(--brand);cursor:pointer;
+}
+.share-box button:hover{background:#dbe9fa}
+
+/* responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-figure{order:-1}
+  .metrics{grid-template-columns:repeat(2,1fr)}
+  .grid-3,.case-grid,.review-grid,.steps{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .cta{grid-template-columns:1fr}
+  .cta-actions{justify-content:flex-start}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-flex}
+  .main-nav{
+    flex-basis:100%;order:3;display:none;margin-left:0;border-top:1px solid var(--line);padding-top:.6rem;
+  }
+  .main-nav.is-open{display:block}
+  .main-nav ul{flex-direction:column;gap:.15rem}
+  .main-nav a{padding:.6rem .7rem}
+  .header-cta{order:2;font-size:.86rem;padding:.45rem .8rem}
+  .media-row{grid-template-columns:1fr}
+  .grid-3,.case-grid,.review-grid,.steps,.grid-2{grid-template-columns:1fr}
+  .metrics{grid-template-columns:repeat(2,1fr);gap:.8rem;padding:1rem}
+  .footer-grid{grid-template-columns:1fr}
+  .hero-figure img{aspect-ratio:16/12}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"SoftwareApplication",
+  "name":"用于设计开发管理的系统",
+  "alternateName":"澜图研发协同平台",
+  "applicationCategory":"BusinessApplication",
+  "operatingSystem":"Web, iOS, Android",
+  "description":"面向设计开发团队的一体化管理系统，覆盖需求立项、设计评审、任务拆解、版本迭代与交付验收全流程。",
+  "featureList":["需求立项管理","设计评审流程","任务拆解与看板","版本迭代追踪","交付验收归档","权限与工时统计"],
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"CNY","description":"团队版免费试用"},
+  "publisher":{"@type":"Organization","name":"澜图研发管理","url":"https://example.com"}
+}
+</script>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="用于设计开发管理的系统 首页">
+      <span class="mark" aria-hidden="true">澜图</span>
+      <span>用于设计开发管理的系统</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">☰ 菜单</button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#overview">平台概览</a></li>
+        <li><a href="#capability">核心能力</a></li>
+        <li><a href="#process">流程闭环</a></li>
+        <li><a href="#scenario">适用场景</a></li>
+        <li><a href="#cases">实践案例</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+    <button class="header-cta" id="openTrial" type="button">预约演示</button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow"><i aria-hidden="true"></i>设计研发一体化协作</span>
+        <h1>用于设计开发管理的系统，让研发与设计在同一条线上协同</h1>
+        <p class="lead">从需求立项、设计评审到任务拆解、版本迭代与交付验收，一条主链贯穿团队全部环节。用于设计开发管理的系统把分散在表格、聊天记录和设计稿里的信息收拢成可追溯的工作流，让每一次评审意见落地、每一个版本有据可查。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#capability">查看核心能力</a>
+          <button class="btn btn-ghost" id="copyLink" type="button">复制本页链接</button>
+        </div>
+        <div class="metrics" aria-label="平台关键数据">
+          <div class="metric"><b>6大</b><span>流程闭环模块</span></div>
+          <div class="metric"><b>38%</b><span>评审返工率下降</span></div>
+          <div class="metric"><b>2.4倍</b><span>版本追溯效率提升</span></div>
+          <div class="metric"><b>7天</b><span>团队上线周期</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1517180102446-f3ece451e9d8?auto=format&fit=crop&w=1000&q=70" alt="设计开发团队在用于设计开发管理的系统中同步查看任务看板与版本迭代进度" loading="eager" width="1000" height="688">
+        <figcaption class="hero-badge">
+          <span aria-hidden="true">📌</span>
+          <span><strong>同一视图看全流程</strong>需求、评审、任务、版本实时联动</span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <!-- Overview -->
+  <section id="overview" class="band">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">Overview</div>
+        <h2>为什么团队需要一套用于设计开发管理的系统</h2>
+        <p>当设计、研发、测试、产品在同一项目上并行推进时，真正的损耗往往不在产出环节，而在信息流转。用于设计开发管理的系统承担的是"记录—评审—派发—追踪—归档"这段链路的承载体，让每个决定都能被回看，每个交付都能被验收。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="icon-chip" aria-hidden="true">需</div>
+          <h3>需求与设计分离的代价</h3>
+          <p>需求写在文档里，设计稿保存在设计软件中，任务散落在表格与聊天窗口。信息不在一处，评审就只能靠截图和口头描述，改到哪里、改到第几版常常说不清楚。系统把需求条目与设计稿挂钩，改版记录自动累积。</p>
+        </article>
+        <article class="card">
+          <div class="icon-chip alt" aria-hidden="true">评</div>
+          <h3>评审意见难以闭环</h3>
+          <p>评审会开完，意见停在纪要里。用于设计开发管理的系统把每条意见标记为待处理、处理中、已确认，设计负责人与开发负责人各自认领，进度可见，避免同一问题在多个版本中重复出现。</p>
+        </article>
+        <article class="card">
+          <div class="icon-chip" aria-hidden="true">迭</div>
+          <h3>版本迭代缺少依据</h3>
+          <p>什么时候改的、谁改的、为什么改，是版本管理最需要的三件事。系统为每个版本建立变更清单，关联相关需求与评审记录，交付验收时可逐条比对，形成完整的证据链。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Capability -->
+  <section id="capability">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">Capability</div>
+        <h2>核心能力：覆盖设计开发全链路的六大模块</h2>
+        <p>用于设计开发管理的系统并非简单地把任务搬到线上，而是按设计开发的实际节奏设计模块。以下能力可单独启用，也可组合成完整流程。</p>
+      </div>
+      <div class="media-row">
+        <div>
+          <h3>任务拆解与可视化看板</h3>
+          <p>把大需求拆成可执行的设计任务与开发任务，任务卡片随身携带所属需求、关联设计稿、负责人、计划工期与验收标准。看板按"待开始—进行中—待评审—已完成"排列，拖拽即可更新状态，进展不再依赖每日例会询问。</p>
+          <ul class="checklist">
+            <li>支持按项目、负责人、版本多维度筛选任务</li>
+            <li>任务变更自动通知相关设计、开发与测试成员</li>
+            <li>跨项目任务汇总，资源冲突一眼可见</li>
+            <li>支持自定义流程状态，适配不同交付节奏</li>
+          </ul>
+        </div>
+        <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=900&q=70" alt="设计开发管理系统中呈现的任务看板与需求关联界面" loading="lazy" width="900" height="675">
+      </div>
+
+      <div class="grid-3" style="margin-top:2rem">
+        <article class="card">
+          <div class="icon-chip" aria-hidden="true">档</div>
+          <h3>文档与设计稿集中归档</h3>
+          <p>需求说明、竞品分析、设计规范、接口文档按项目归档，支持版本对比与权限分级。外部协作方可在限时链接内查看，无需为临时沟通开放全部资料。</p>
+        </article>
+        <article class="card">
+          <div class="icon-chip alt" aria-hidden="true">工</div>
+          <h3>工时与进度回填</h3>
+          <p>设计任务与开发任务各自回填实际工时，系统与计划工期比对，自动生成偏差提示。管理者可在版本封版前看到风险任务，而不是在交付当天才发现。</p>
+        </article>
+        <article class="card">
+          <div class="icon-chip" aria-hidden="true">权</div>
+          <h3>权限与操作留痕</h3>
+          <p>按角色划分需求编辑、评审确认、版本发布等权限，关键操作生成留痕记录。设计评审结论一旦确认即锁定，后续修改需重新走确认流程。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section id="process" class="band">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">Workflow</div>
+        <h2>流程闭环：从立项到验收的四个阶段</h2>
+        <p>用于设计开发管理的系统以四阶段主链组织工作，任何项目都可以按这四步推进，也可以在其上叠加自己的细分环节。</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <h3>需求立项</h3>
+          <p>录入需求背景、目标用户与验收标准，明确优先级与目标版本。立项通过后自动生成设计任务与开发任务骨架。</p>
+        </article>
+        <article class="step">
+          <h3>设计评审</h3>
+          <p>设计稿按页面或模块提交评审，评审人逐条给出意见，意见状态实时同步。通过后进入开发排期，未通过则留在设计环节继续修订。</p>
+        </article>
+        <article class="step">
+          <h3>开发与联调</h3>
+          <p>开发任务关联设计稿与接口文档，提测时附上自测清单。测试发现的缺陷可回挂到具体需求与评审意见，减少扯皮。</p>
+        </article>
+        <article class="step">
+          <h3>验收与归档</h3>
+          <p>形成版本变更清单，逐条对照验收标准确认。归档后需求、评审、任务、缺陷一并沉淀，为下一个版本提供参考。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scenario -->
+  <section id="scenario">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">Scenario</div>
+        <h2>适用场景</h2>
+        <p>不同团队的设计与开发耦合程度不同，用于设计开发管理的系统提供了几种常见的组织方式。</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="适用场景切换">
+        <button class="tab-btn" role="tab" aria-selected="true" aria-controls="panel-a" id="tab-a" data-panel="panel-a" type="button">产品设计研发团队</button>
+        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-b" id="tab-b" data-panel="panel-b" type="button">品牌与视觉项目组</button>
+        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-c" id="tab-c" data-panel="panel-c" type="button">软硬件协同开发</button>
+        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-d" id="tab-d" data-panel="panel-d" type="button">外包与多方协作</button>
+      </div>
+
+      <div class="tab-panel is-active" id="panel-a" role="tabpanel" aria-labelledby="tab-a">
+        <h3>产品设计研发团队</h3>
+        <p>产品、交互、视觉、前端、后端、测试六类角色并行推进。系统以需求条目为中心，把设计稿、接口文档、任务卡与缺陷记录挂到同一条线上，评审结论与开发实现一一对应，版本发布前可完整回溯改动来源。</p>
+        <ul class="pill-list">
+          <li>需求池管理</li><li>设计稿评审</li><li>接口文档关联</li><li>缺陷回挂</li><li>版本变更清单</li>
+        </ul>
+      </div>
+      <div class="tab-panel" id="panel-b" role="tabpanel" aria-labelledby="tab-b">
+        <h3>品牌与视觉项目组</h3>
+        <p>提案、草图、定稿、延展物料构成完整链路。系统按交付物类型分组，支持多轮提案比对与客户确认状态记录，避免定稿版本与延展素材不一致的情况。</p>
+        <ul class="pill-list">
+          <li>提案轮次管理</li><li>定稿锁定</li><li>物料延展清单</li><li>客户确认留痕</li>
+        </ul>
+      </div>
+      <div class="tab-panel" id="panel-c" role="tabpanel" aria-labelledby="tab-c">
+        <h3>软硬件协同开发</h3>
+        <p>结构设计、电子设计、固件与软件需要同步排期。系统支持跨专业任务依赖关系设置，前置任务延期会自动提示受影响的后继任务，减少反复沟通成本。</p>
+        <ul class="pill-list">
+          <li>跨专业依赖</li><li>里程碑管控</li><li>样机阶段验收</li><li>风险任务提醒</li>
+        </ul>
+      </div>
+      <div class="tab-panel" id="panel-d" role="tabpanel" aria-labelledby="tab-d">
+        <h3>外包与多方协作</h3>
+        <p>外部团队以受限成员身份参与，仅能看到被分配的任务与对应资料。交付物按节点提交，验收意见在线确认，结算依据与工作记录保持一致。</p>
+        <ul class="pill-list">
+          <li>受限成员权限</li><li>节点交付验收</li><li>意见在线确认</li><li>工作量记录</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cases -->
+  <section id="cases" class="band">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">Cases</div>
+        <h2>实践案例与使用反馈</h2>
+        <p>以下是不同规模团队使用用于设计开发管理的系统后的典型做法，可按领域筛选或搜索关键词。</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="案例筛选">
+        <label class="sr-only" for="caseSearch">搜索案例</label>
+        <input class="search-input" id="caseSearch" type="search" placeholder="输入关键词，如：评审、迭代、交付" autocomplete="off">
+        <button class="chip is-active" data-filter="all" type="button">全部</button>
+        <button class="chip" data-filter="design" type="button">设计评审</button>
+        <button class="chip" data-filter="dev" type="button">开发协同</button>
+        <button class="chip" data-filter="deliver" type="button">交付验收</button>
+        <button class="chip" data-filter="archive" type="button">文档归档</button>
+      </div>
+
+      <div class="case-grid" id="caseGrid">
+        <article class="case" data-cat="design" data-keywords="设计评审 提案 视觉 评审意见">
+          <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=700&q=70" alt="视觉团队在设计评审环节逐条确认评审意见的处理状态" loading="lazy" width="700" height="438">
+          <div class="case-body">
+            <span class="case-tag">设计评审</span>
+            <h3>把评审意见从纪要搬到流程里</h3>
+            <p>某消费电子品牌设计中心将评审意见逐条录入系统，指定责任人与确认人。两轮迭代后，同一页面反复出现的修改项明显减少。</p>
+            <div class="case-foot">
+              <button class="like-btn" data-like="1" type="button" aria-pressed="false">♡ <span>128</span></button>
+              <button class="fav-btn" data-fav="1" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="case" data-cat="dev" data-keywords="开发协同 任务拆解 接口 联调 提测">
+          <img src="https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=700&q=70" alt="开发成员在系统中查看与设计稿关联的任务卡和提测清单" loading="lazy" width="700" height="438">
+          <div class="case-body">
+            <span class="case-tag">开发协同</span>
+            <h3>任务卡带着设计稿走完开发</h3>
+            <p>一家SaaS团队把设计稿与接口文档挂到任务卡上，提测时自动附带自测清单。开发返工次数下降，联调前的信息核对时间缩短。</p>
+            <div class="case-foot">
+              <button class="like-btn" data-like="2" type="button" aria-pressed="false">♡ <span>96</span></button>
+              <button class="fav-btn" data-fav="2" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="case" data-cat="deliver" data-keywords="交付验收 版本 变更清单 验收标准">
+          <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=700&q=70" alt="验收会议上团队对照版本变更清单逐条确认交付内容" loading="lazy" width="700" height="438">
+          <div class="case-body">
+            <span class="case-tag">交付验收</span>
+            <h3>版本变更清单成为验收依据</h3>
+            <p>硬件团队的每个版本发布前生成变更清单，与验收标准逐条对照。验收现场不再需要临时翻找记录，确认效率明显提升。</p>
+            <div class="case-foot">
+              <button class="like-btn" data-like="3" type="button" aria-pressed="false">♡ <span>74</span></button>
+              <button class="fav-btn" data-fav="3" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="case" data-cat="archive" data-keywords="文档归档 权限 留痕 版本对比">
+          <img src="https://images.unsplash.com/photo-1568667256549-094345857637?auto=format&fit=crop&w=700&q=70" alt="项目文档按版本归档并支持权限分级查看的界面示意" loading="lazy" width="700" height="438">
+          <div class="case-body">
+            <span class="case-tag">文档归档</span>
+            <h3>设计规范与接口文档统一归档</h3>
+            <p>多项目并行时，规范文档版本混乱是常见问题。团队按项目归档并开启版本对比，新成员接入时可直接查看最新定稿。</p>
+            <div class="case-foot">
+              <button class="like-btn" data-like="4" type="button" aria-pressed="false">♡ <span>63</span></button>
+              <button class="fav-btn" data-fav="4" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="case" data-cat="design" data-keywords="品牌 提案 轮次 客户确认">
+          <img src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=700&q=70" alt="品牌项目组在系统中比对多轮提案的差异与客户确认状态" loading="lazy" width="700" height="438">
+          <div class="case-body">
+            <span class="case-tag">设计评审</span>
+            <h3>多轮提案的比对与确认</h3>
+            <p>品牌项目组记录每轮提案的调整点与客户反馈，定稿后锁定版本，后续延展物料均以定稿为准，减少素材不一致。</p>
+            <div class="case-foot">
+              <button class="like-btn" data-like="5" type="button" aria-pressed="false">♡ <span>58</span></button>
+              <button class="fav-btn" data-fav="5" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="case" data-cat="deliver" data-keywords="外包 节点交付 受限权限 结算">
+          <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=700&q=70" alt="外部协作团队在受限权限下提交节点交付物并等待在线验收" loading="lazy" width="700" height="438">
+          <div class="case-body">
+            <span class="case-tag">交付验收</span>
+            <h3>外部团队的节点交付管理</h3>
+            <p>外包团队以受限成员身份参与项目，只见被分配任务。节点交付在线确认，工作量记录与结算依据保持一致。</p>
+            <div class="case-foot">
+              <button class="like-btn" data-like="6" type="button" aria-pressed="false">♡ <span>71</span></button>
+              <button class="fav-btn" data-fav="6" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <p class="empty-tip" id="emptyTip" hidden>没有找到匹配的案例，试试更换关键词或选择其他分类。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Review -->
+  <section id="voices">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">Voices</div>
+        <h2>用户怎么说</h2>
+        <p>来自设计负责人、研发经理与项目协调岗位的真实使用感受汇总。</p>
+      </div>
+      <div class="review-grid">
+        <article class="review">
+          <p>"以前评审会结束要靠人来追意见，现在每条意见都有状态，没确认的会一直挂在看板上，不用再单独提醒。"</p>
+          <div class="who"><span class="avatar" aria-hidden="true">周</span><span><b>周敏</b><span>设计中心负责人</span></span></div>
+        </article>
+        <article class="review">
+          <p>"任务卡上直接能看到设计稿和接口文档，联调前的信息核对时间大概少了一半，提测的清单也规范了。"</p>
+          <div class="who"><span class="avatar" aria-hidden="true">陈</span><span><b>陈立</b><span>研发经理</span></span></div>
+        </article>
+        <article class="review">
+          <p>"版本发布前能一键导出变更清单，验收时逐条对照。归档之后新同事接入项目，翻一遍记录就能理解来龙去脉。"</p>
+          <div class="who"><span class="avatar" aria-hidden="true">林</span><span><b>林悦</b><span>项目协调专员</span></span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="band">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">FAQ</div>
+        <h2>常见问题</h2>
+        <p>关于用于设计开发管理的系统的部署、权限与迁移等常见疑问。</p>
+      </div>
+      <div class="faq-list">
+        <div class="qa">
+          <button type="button" aria-expanded="false">系统可以只用任务看板，不上完整流程吗？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="answer"><p>可以。用于设计开发管理的系统的各模块相互独立，团队可先启用任务拆解与看板，待协作习惯形成后再逐步接入设计评审、版本迭代与交付验收环节，历史数据会保留。</p></div>
+        </div>
+        <div class="qa">
+          <button type="button" aria-expanded="false">设计稿和接口文档需要迁移到系统里吗？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="answer"><p>不需要整体迁移。系统支持以链接和附件形式关联已有文档与设计稿，也可以对关键交付文档做归档留存，两种方式可以并存，不会打乱现有工作习惯。</p></div>
+        </div>
+        <div class="qa">
+          <button type="button" aria-expanded="false">外部协作方如何控制可见范围？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="answer"><p>外部成员以受限身份加入，只可查看被分配的任务及其关联资料，无法浏览项目全局数据。对交付物则按节点开放验收与确认权限，到期自动失效。</p></div>
+        </div>
+        <div class="qa">
+          <button type="button" aria-expanded="false">评审结论确认之后还能修改吗？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="answer"><p>可以修改，但需要重新走确认流程。已确认的结论会被锁定并保留历史版本，新一轮修改会生成新的记录，既能追溯变化原因，也避免结论被无声覆盖。</p></div>
+        </div>
+        <div class="qa">
+          <button type="button" aria-expanded="false">团队规模变化后是否需要重新配置？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="answer"><p>权限与流程状态均按角色配置，新增成员直接分配角色即可。跨项目任务汇总功能可在大团队中按项目组或产品线聚合视图，无需重建已有结构。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="container">
+    <div class="cta">
+      <div>
+        <h2>把下一次评审，放进一条可追溯的流程里</h2>
+        <p>预约一次演示，我们会按你的团队结构说明用于设计开发管理的系统如何落地：从需求立项到交付归档，每个环节需要配置什么、由谁负责、如何验收。</p>
+      </div>
+      <div class="cta-actions">
+        <button class="btn btn-light" id="openTrial2" type="button">预约演示</button>
+        <button class="btn btn-outline" id="shareBtn" type="button">分享给同事</button>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><span class="mark" aria-hidden="true">澜图</span>用于设计开发管理的系统</div>
+        <p>面向设计研发团队的一体化协作平台，覆盖需求立项、设计评审、任务拆解、版本迭代与交付验收。让每一次改动都有据可查，每一次交付都有据可验。</p>
+      </div>
+      <div>
+        <h4>产品能力</h4>
+        <ul>
+          <li><a href="#capability">任务拆解与看板</a></li>
+          <li><a href="#capability">设计评审流程</a></li>
+          <li><a href="#capability">文档与设计稿归档</a></li>
+          <li><a href="#capability">工时与进度回填</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>解决方案</h4>
+        <ul>
+          <li><a href="#scenario">产品设计研发团队</a></li>
+          <li><a href="#scenario">品牌与视觉项目组</a></li>
+          <li><a href="#scenario">软硬件协同开发</a></li>
+          <li><a href="#scenario">外包与多方协作</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>了解更多</h4>
+        <ul>
+          <li><a href="#cases">实践案例</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#top">返回顶部</a></li>
+          <li><button class="chip" id="shareBtn2" type="button" style="margin-top:.2rem">分享本页</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 澜图研发管理 · 用于设计开发管理的系统</span>
+      <span>内容更新时间：2026年12月3日</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="trialModal" role="dialog" aria-modal="true" aria-labelledby="trialTitle">
+  <div class="modal">
+    <h3 id="trialTitle">预约演示</h3>
+    <p style="font-size:.9rem;color:var(--muted)">留下联系方式，我们会根据你的团队规模安排一场45分钟的线上演示。</p>
+    <form id="trialForm" novalidate>
+      <div class="field">
+        <label for="fName">称呼</label>
+        <input id="fName" name="name" type="text" placeholder="例如：王先生" required>
+      </div>
+      <div class="field">
+        <label for="fTeam">团队类型</label>
+        <select id="fTeam" name="team">
+          <option>产品设计研发团队</option>
+          <option>品牌与视觉项目组</option>
+          <option>软硬件协同开发</option>
+          <option>外包与多方协作</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="fContact">联系方式</label>
+        <input id="fContact" name="contact" type="text" placeholder="手机号或邮箱" required>
+      </div>
+      <div class="field">
+        <label for="fNote">当前最想解决的问题</label>
+        <textarea id="fNote" name="note" rows="3" placeholder="例如：评审意见难以闭环、版本追溯困难"></textarea>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" type="button" id="closeTrial">取消</button>
+        <button class="btn btn-primary" type="submit">提交预约</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- 移动端导航折叠 ---------- */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('is-open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕ 关闭' : '☰ 菜单';
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      mainNav.classList.remove('is-open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '☰ 菜单';
+    }
+  });
+
+  /* ---------- Toast ---------- */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('is-show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('is-show'); }, 2200);
+  }
+
+  /* ---------- 复制链接 ---------- */
+  document.getElementById('copyLink').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('链接已复制到剪贴板');
+      }).catch(function(){
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = url;
+      document.body.appendChild(ta);
+      ta.select();
+      try{ document.execCommand('copy'); showToast('链接已复制到剪贴板'); }
+      catch(err){ showToast('复制失败，请手动复制地址栏链接'); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* ---------- 分享提示 ---------- */
+  function shareHint(){
+    showToast('已生成分享提示：可通过右上角菜单转发给同事');
+  }
+  document.getElementById('shareBtn').addEventListener('click', shareHint);
+  document.getElementById('shareBtn2').addEventListener('click', shareHint);
+
+  /* ---------- 场景标签切换 ---------- */
+  var tabBtns = Array.prototype.slice.call(document.querySelectorAll('.tab-btn'));
+  tabBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      tabBtns.forEach(function(b){ b.setAttribute('aria-selected','false'); });
+      btn.setAttribute('aria-selected','true');
+      document.querySelectorAll('.tab-panel').forEach(function(p){ p.classList.remove('is-active'); });
+      var panel = document.getElementById(btn.dataset.panel);
+      if(panel) panel.classList.add('is-active');
+    });
+  });
+
+  /* ---------- 案例筛选 + 搜索 ---------- */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip[data-filter]'));
+  var cases = Array.prototype.slice.call(document.querySelectorAll('#caseGrid .case'));
+  var searchInput = document.getElementById('caseSearch');
+  var emptyTip = document.getElementById('emptyTip');
+  var activeFilter = 'all';
+
+  function applyFilter(){
+    var kw = (searchInput.value || '').trim().toLowerCase();
+    var visible = 0;
+    cases.forEach(function(item){
+      var catMatch = (activeFilter === 'all') || (item.dataset.cat === activeFilter);
+      var text = (item.textContent + ' ' + (item.dataset.keywords || '')).toLowerCase();
+      var kwMatch = !kw || text.indexOf(kw) !== -1;
+      var show = catMatch && kwMatch;
+      item.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    emptyTip.hidden = visible !== 0;
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('is-active'); });
+      chip.classList.add('is-active');
+      activeFilter = chip.dataset.filter;
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+
+  /* ---------- 点赞 ---------- */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var span = btn.querySelector('span');
+      var num = parseInt(span.textContent, 10) || 0;
+      var liked = btn.classList.toggle('is-liked');
+      span.textContent = liked ? num + 1 : num - 1;
+      btn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+      btn.firstChild.nodeValue = liked ? '♥ ' : '♡ ';
+    });
+  });
+
+  /* ---------- 收藏 ---------- */
+  document.querySelectorAll('.fav-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var fav = btn.classList.toggle('is-fav');
+      btn.setAttribute('aria-pressed', fav ? 'true' : 'false');
+      btn.textContent = fav ? '★ 已收藏' : '☆ 收藏';
+      showToast(fav ? '已加入收藏' : '已取消收藏');
+    });
+  });
+
+  /* ---------- FAQ 展开折叠 ---------- */
+  document.querySelectorAll('.qa button').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var expanded = btn.getAttribute('aria-expanded') === 'true';
+      var answer = btn.nextElementSibling;
+      var list = btn.closest('.faq-list');
+      list.querySelectorAll('.qa button').forEach(function(other){
+        if(other !== btn){
+          other.setAttribute('aria-expanded','false');
+          var a = other.nextElementSibling;
+          if(a) a.style.maxHeight = null;
+        }
+      });
+      btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      answer.style.maxHeight = expanded ? null : answer.scrollHeight + 'px';
+    });
+  });
+
+  /* ---------- 预约弹窗 ---------- */
+  var modal = document.getElementById('trialModal');
+  var trialForm = document.getElementById('trialForm');
+  function openModal(){ modal.classList.add('is-open'); var f = document.getElementById('fName'); if(f) f.focus(); }
+  function closeModal(){ modal.classList.remove('is-open'); }
+  document.getElementById('openTrial').addEventListener('click', openModal);
+  document.getElementById('openTrial2').addEventListener('click', openModal);
+  document.getElementById('closeTrial').addEventListener('click', closeModal);
+  modal.addEventListener('click', function(e){ if(e.target === modal) closeModal(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeModal(); });
+  trialForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('fName').value.trim();
+    var contact = document.getElementById('fContact').value.trim();
+    if(!name || !contact){
+      showToast('请填写称呼与联系方式');
+      return;
+    }
+    closeModal();
+    trialForm.reset();
+    showToast('预约已提交，我们会在1个工作日内联系你');
+  });
+
+  /* ---------- 回到顶部 & 导航高亮 ---------- */
+  var toTop = document.getElementById('toTop');
+  toTop.addEventListener('click', function(){
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('is-show', window.scrollY > 480);
+  }, { passive: true });
+
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.main-nav a'));
+  var sections = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  if('IntersectionObserver' in window){
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          navLinks.forEach(function(a){ a.removeAttribute('aria-current'); });
+          var idx = sections.indexOf(entry.target);
+          if(idx > -1) navLinks[idx].setAttribute('aria-current','true');
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    sections.forEach(function(s){ if(s) obs.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>
